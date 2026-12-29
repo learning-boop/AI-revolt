@@ -472,10 +472,35 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
 @keyframes arc-in { from { stroke-dashoffset: 1; } }
 @keyframes dot-in { from { opacity: 0; } }
 
-/* Declaration */
-.declaration { background: var(--white); padding-top: var(--section); }
-.declaration p { max-width: 24em; font-size: clamp(1.75rem, 3.6vw, 3.4rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: wrap; }
-
+/* Declaration: the founding words, and paper doves of peace flying beside them */
+.declaration { position: relative; background: linear-gradient(var(--white) 30%, #dfe6ff); padding-top: var(--section); overflow: clip; }
+.dec-grid { position: relative; }
+.dec-text { position: relative; z-index: 1; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.dec-text em { position: relative; display: inline-block; font-style: normal; }
+.dec-welcome { color: var(--blue); font-size: clamp(1.625rem, 2.7vw, 2.6rem); line-height: 1.2; }
+.dec-question { max-width: 11.2em; margin-top: 1.75rem; font-size: clamp(2.25rem, 4.5vw, 4.4rem); }
+.dec-question .brush { left: -1%; top: 92%; width: 100%; }
+.dec-not { margin-top: clamp(3.5rem, 7vw, 6.5rem); color: var(--soft); font-size: clamp(1.5rem, 2.7vw, 2.6rem); font-weight: 600; }
+.dec-answer { margin-top: 0.75rem; font-size: clamp(2.5rem, 6.6vw, 6.5rem); font-weight: 800; line-height: 1.04; color: var(--blue); }
+.dec-answer .brush { display: none; }
+.dec-answer em { color: #d5142a; }
+.doves { position: absolute; right: var(--gap); top: 0; width: 36%; aspect-ratio: 1 / 1.05; }
+.doves::before { content: ''; position: absolute; left: 14%; top: 2%; width: 78%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#e4e9ff, #f6f8ff); }
+.dove { position: absolute; left: 6%; top: 12%; width: 82%; }
+.dove:nth-child(2) { left: 70%; top: 64%; width: 28%; }
+.dove:nth-child(3) { left: 40%; top: 74%; width: 20%; }
+.dove:nth-child(4) { left: 84%; top: 4%; width: 16%; }
+.dove svg { display: block; width: 100%; overflow: visible; }
+.glide { animation: glide 5s ease-in-out calc(var(--d) * -1.3s) infinite alternate; }
+.wing { transform-box: view-box; transform-origin: 190px 175px; animation: flap 1.5s ease-in-out calc(var(--d) * -0.4s) infinite alternate; }
+.still :is(.glide, .wing) { animation-play-state: paused; }
+.waiting :is(.dove, .doves) { opacity: 0; }
+.seen .doves::before { animation: globe-in 1.2s var(--out) backwards; }
+.seen .dove { animation: fly-in 1.8s var(--out) calc(0.2s + var(--d) * 220ms) backwards; }
+.declaration .pause { right: var(--gap); bottom: 0; }
+@keyframes glide { from { translate: 0 2%; rotate: -2deg; } to { translate: -2% -4%; rotate: 2deg; } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.72) skewX(-5deg); } }
+@keyframes fly-in { from { opacity: 0; translate: 26rem 16rem; scale: 0.5; } }
 
 /* Join: a white sheet to sign, and a placard with your name held up from the crowd */
 .join { position: relative; background: linear-gradient(#2440f2, var(--blue) 45%, #1528b4); color: var(--white); padding-top: var(--section); overflow: clip; }
@@ -608,6 +633,7 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
   .charter-note { grid-column: 1 / -1; padding-top: 0.5rem; text-align: center; }
   .charter-bar { position: sticky; z-index: 3; bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 0.5rem 0.5rem 0.5rem 1.4rem; border-radius: 99px; background: var(--white); color: var(--ink); font-weight: 600; box-shadow: 0 0.6rem 1.8rem rgb(5 10 40 / 0.5); animation: rise 0.35s var(--out); }
   .charter-bar .btn { min-height: 2.9rem; }
+  .doves { position: relative; right: auto; top: auto; width: min(72vw, 24rem); aspect-ratio: 1 / 0.92; margin: -1rem auto 1.5rem; }
   .road-map { --road: 30px; margin-inline: calc(var(--gap) * -0.6); }
   .road-box { --road: 30px; }
   .road-map .from-map.wide { display: none; }
