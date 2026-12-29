@@ -22,14 +22,15 @@ export const TENSIONS = [
   ['Automation', 'Concentrated power'],
 ]
 
+// name, full text, campaign, and the short text on the card
 export const PILLARS = [
   ['Human rights and AI', 'Protect freedom, dignity, privacy, identity, equality and democratic rights in the AI era.', 'My Rights in the AI Age'],
-  ['Future of work', 'Study job displacement, push for reskilling and worker protection, and share the economic benefits of AI fairly.', 'Humans at Work'],
-  ['Children and future generations', 'Protect children from deepfakes, cyberbullying, manipulation, inappropriate AI content and privacy abuse.', 'Childhood Before Algorithms'],
-  ['AI for human welfare', 'Promote responsible AI in healthcare, education, agriculture, disability inclusion and poverty reduction.', 'AI for All'],
-  ['Ethics and accountability', 'Promote responsible standards, independent research, risk assessments and remedies that work.', 'Who Is Responsible?'],
-  ['Digital democracy', 'Address misinformation, algorithmic discrimination, public manipulation and threats to democratic participation.', 'Truth Before Algorithms'],
-  ['Responsible AI future', 'Bring innovators, researchers, governments, citizens and institutions to the same table.', 'Build AI. Protect Humanity.'],
+  ['Future of work', 'Study job displacement, push for reskilling and worker protection, and share the economic benefits of AI fairly.', 'Humans at Work', 'Prepare for AI-\u2060driven changes and support workers.'],
+  ['Children and future generations', 'Protect children from deepfakes, cyberbullying, manipulation, inappropriate AI content and privacy abuse.', 'Childhood Before Algorithms', 'Protect children from AI risks and build a safe digital future.'],
+  ['AI for human welfare', 'Promote responsible AI in healthcare, education, agriculture, disability inclusion and poverty reduction.', 'AI for All', 'Use AI for healthcare, education and the greater good.'],
+  ['Ethics and accountability', 'Promote responsible standards, independent research, risk assessments and remedies that work.', 'Who Is Responsible?', 'Ensure transparency and responsibility in AI.'],
+  ['Digital democracy', 'Address misinformation, algorithmic discrimination, public manipulation and threats to democratic participation.', 'Truth Before Algorithms', 'Prevent misuse and protect information integrity.'],
+  ['Responsible AI future', 'Bring innovators, researchers, governments, citizens and institutions to the same table.', 'Build AI. Protect Humanity.', 'Build a sustainable and inclusive AI future for all.'],
 ]
 
 export const PROTECTIONS = [
@@ -133,17 +134,18 @@ export const LAW_AGENDA = [
 ]
 
 // [id used in links, slogan, one-line explanation, colour]
+// id, slogan, what it is about, board colour, and the slogan's last words, which are highlighted
 export const CAMPAIGNS = [
-  ['ai-for-humans', 'AI for humans. Not humans for AI.', 'Humanity First, our flagship campaign.', 'blue'],
-  ['my-child', 'My child is not an algorithm', 'Child safety and protection from online manipulation.', 'white'],
-  ['my-job', 'My job. My future.', 'Public dialogue on automation and reskilling.', 'sky'],
-  ['stop-deepfakes', 'Stop AI deepfake abuse', 'Action against impersonation, fraud and fake intimate media.', 'red'],
-  ['know-when-ai-decides', 'Know when AI decides', 'Disclosure and explanations when AI affects your life.', 'white'],
-  ['human-before-machine', 'Human before machine', 'Real human oversight in high-impact decisions.', 'blue'],
-  ['ai-for-everyone', 'AI for everyone', 'AI education and tools for underserved communities.', 'sky'],
-  ['my-data', 'My data. My rights.', 'Privacy, consent and personal data awareness.', 'white'],
-  ['truth', 'Truth in the age of AI', 'Media literacy, verification and misinformation awareness.', 'ink'],
-  ['humanity-pact', 'The Humanity Pact', 'Citizens, companies and institutions sign the Charter.', 'blue'],
+  ['ai-for-humans', 'AI for humans. Not humans for AI.', 'Humanity First, our flagship campaign.', 'blue', 'Not humans for AI.'],
+  ['my-child', 'My child is not an algorithm', 'Child safety and protection from online manipulation.', 'white', 'algorithm'],
+  ['my-job', 'My job. My future.', 'Public dialogue on automation and reskilling.', 'sky', 'My future.'],
+  ['stop-deepfakes', 'Stop AI deepfake abuse', 'Action against impersonation, fraud and fake intimate media.', 'red', 'abuse'],
+  ['know-when-ai-decides', 'Know when AI decides', 'Disclosure and explanations when AI affects your life.', 'paper', 'AI decides'],
+  ['human-before-machine', 'Human before machine', 'Real human oversight in high-impact decisions.', 'white', 'machine'],
+  ['ai-for-everyone', 'AI for everyone', 'AI education and tools for underserved communities.', 'sky', 'everyone'],
+  ['my-data', 'My data. My rights.', 'Privacy, consent and personal data awareness.', 'red', 'My rights.'],
+  ['truth', 'Truth in the age of AI', 'Media literacy, verification and misinformation awareness.', 'blue', 'the age of AI'],
+  ['humanity-pact', 'The Humanity Pact', 'Citizens, companies and institutions sign the Charter.', 'paper', 'Pact'],
 ]
 
 export const SEATS = [

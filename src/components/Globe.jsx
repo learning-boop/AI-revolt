@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import COASTS from '../globe-land.js'
+import { drawLand, projector, toVec } from '../lib/globe.js'
 import { reducedMotion } from '../motion.js'
 
 const HOME = [16.5, 80.6] // Vijayawada
@@ -15,12 +15,6 @@ const PLACES = [
 ]
 const LIT = [0, 1, 10, 18, 35, PLACES.length] // places lit as each phase completes
 
-const RAD = Math.PI / 180
-const toVec = ([lat, lon]) => {
-  const c = Math.cos(lat * RAD)
-  return [c * Math.sin(lon * RAD), Math.sin(lat * RAD), c * Math.cos(lon * RAD)]
-}
-const LAND = COASTS.map((c) => Array.from({ length: c.length / 2 }, (_, i) => toVec([c[i * 2] / 10, c[i * 2 + 1] / 10])))
 const NODES = PLACES.map(toVec)
 
 // Great-circle arc from Vijayawada, lifted off the surface.
@@ -53,14 +47,8 @@ export default function Globe({ progress }) {
       const p = shown
       const e = Math.min(1, p / 4)
       const R = size * (0.42 + 0.06 * (1 - e))
-      const lon = (80 - 48 * e + (reducedMotion ? 0 : Math.sin(time / 6000) * 5)) * RAD
-      const lat = 17 * RAD
-      const [sl, cl, st, ct] = [Math.sin(lon), Math.cos(lon), Math.sin(lat), Math.cos(lat)]
-      const project = ([x, y, z]) => {
-        const x1 = x * cl - z * sl
-        const z1 = x * sl + z * cl
-        return [size / 2 + x1 * R, size / 2 - (y * ct - z1 * st) * R, y * st + z1 * ct]
-      }
+      const lon = 80 - 48 * e + (reducedMotion ? 0 : Math.sin(time / 6000) * 5)
+      const project = projector(lon, 17, size, R)
       g.setTransform(dpr, 0, 0, dpr, 0, 0)
       g.clearRect(0, 0, size, size)
       g.globalAlpha = 1
@@ -69,17 +57,7 @@ export default function Globe({ progress }) {
       g.arc(size / 2, size / 2, R, 0, 7)
       g.fill()
       g.fillStyle = '#3a4684'
-      for (const coast of LAND) {
-        const points = coast.map(project)
-        if (points.every(([, , z]) => z < 0)) continue
-        g.beginPath()
-        for (const [x, y, z] of points) {
-          // Points behind the globe slide out to its edge, so the land ends there.
-          const k = z < 0 ? R / Math.hypot(x - size / 2, y - size / 2) : 1
-          g.lineTo(size / 2 + (x - size / 2) * k, size / 2 + (y - size / 2) * k)
-        }
-        g.fill()
-      }
+      drawLand(g, project, size, R)
 
       const phase = Math.min(4, Math.floor(p))
       const lit = LIT[phase] + (LIT[phase + 1] - LIT[phase]) * (p - phase)

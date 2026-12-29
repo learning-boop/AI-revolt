@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/anek-latin/wdth.css'
+import '@fontsource/caveat-brush/latin-400.css'
 import './styles.css'
 import App from './App.jsx'
 import Privacy from './Privacy.jsx'
