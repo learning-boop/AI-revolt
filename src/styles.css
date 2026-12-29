@@ -99,21 +99,49 @@ p { text-wrap: pretty; }
 .wave svg { position: absolute; left: 0; bottom: -3px; width: 100%; height: var(--curve); fill: currentColor; }
 .pillars, .charter, .laws, .independence, .roadmap, .declaration, .join { padding-bottom: calc(var(--section) + var(--curve)); }
 
-/* Hero */
-.hero { padding-top: calc(var(--nav) + clamp(1.75rem, 4.5svh, 4rem)); padding-bottom: calc(var(--curve) * 0.8); background: linear-gradient(var(--white), var(--mist)); overflow: clip; }
-.hero-text { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
-h1 { font-size: clamp(3.25rem, min(8vw, 15svh), 7.75rem); line-height: 0.92; letter-spacing: -0.045em; }
-.hero h1 span { display: block; }
+/* Hero: the message on the left, the two hands on the right */
+.hero { position: relative; display: flex; flex-direction: column; min-height: min(100svh, 60rem); padding-top: var(--nav); background: radial-gradient(75% 90% at 68% 50%, #14419c, #0a1c55 55%, #060d2c); color: var(--white); overflow: clip; }
+.hero :focus-visible { outline-color: var(--white); }
+.hero-grid { position: relative; z-index: 1; flex: 1; display: grid; align-items: center; padding-block: 2.5rem calc(var(--curve) + 1.5rem); }
+.hero-text { width: min(36rem, 40vw); }
+h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing: -0.045em; }
+.hero h1 span { display: block; white-space: nowrap; }
 .blue { color: var(--blue); }
-.hero-text > p { margin-block: 1.5rem 1.75rem; font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.45; max-width: 44ch; color: var(--soft); text-wrap: balance; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.75rem; }
-.actions .link { display: inline-flex; align-items: center; min-height: 44px; }
-.hero-hands { display: block; width: min(100%, 98svh, 94rem); aspect-ratio: 1440 / 722; margin: clamp(-4.5rem, -3.5vw, -1rem) auto 0; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.hero .blue { color: #7fdcff; }
+.hero-text > p { margin-block: 1.5rem 2rem; font-size: clamp(1.1875rem, 1.5vw, 1.375rem); line-height: 1.5; color: #d3dcfb; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; }
+.hero .btn-white:hover { background: var(--blue); }
+.hero-text > .hero-motto { margin-block: 2rem 0; font: 400 clamp(1.5rem, 2vw, 1.875rem)/1.2 'Caveat Brush', cursive; color: var(--white); }
+.hero-motto span { display: block; color: #7fdcff; }
+.reach { position: absolute; inset: var(--nav) 0 0; }
+.reach-stage { position: absolute; right: -1.5vw; top: 48%; width: min(63vw, 50vw + 11rem); aspect-ratio: 1920 / 1080; translate: 0 -48%; mask-image: linear-gradient(90deg, transparent 1%, #000 17%); }
+.reach-rays { position: absolute; left: 1.7%; top: -8.8%; width: 100%; height: 100%; }
+.reach-hand { position: absolute; }
+.reach-hand img { display: block; width: 100%; height: auto; }
+.robot { left: 0; top: 30.56%; width: 50%; }
+.human { left: 54.69%; top: 35.19%; width: 45.31%; }
+.reach-glow, .reach-spark { position: absolute; left: 51.7%; top: 41.2%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; }
+.reach-glow { width: 34%; background: radial-gradient(closest-side, rgb(95 212 255 / 0.65), rgb(60 150 255 / 0.25) 45%, transparent); }
+.reach-spark { width: 7%; background: radial-gradient(closest-side, #ffffff, rgb(190 240 255 / 0.85) 22%, rgb(95 212 255 / 0.35) 50%, transparent); }
+.robot { animation: from-left 2.2s var(--out) backwards; }
+.human { animation: from-right 2.2s var(--out) backwards; }
+.robot img { animation: drift-right 3.6s ease-in-out 2.2s infinite alternate; }
+.human img { animation: drift-left 3.6s ease-in-out 2.2s infinite alternate; }
+.reach-glow { animation: light-in 1.6s ease-out 0.7s backwards, light 1.8s ease-in-out 2.3s infinite alternate; }
+.reach-spark { animation: light-in 0.9s ease-out 1.5s backwards, light 1.8s ease-in-out 2.4s infinite alternate; }
+.still :is(.reach-hand img, .reach-glow, .reach-spark) { animation-play-state: paused; }
+.hero .pause { right: var(--gap); bottom: calc(var(--curve) + 0.5rem); }
+@keyframes from-left { from { opacity: 0; translate: -20% 14%; rotate: -5deg; } }
+@keyframes from-right { from { translate: 36% 10%; rotate: 5deg; } }
+@keyframes drift-right { to { translate: 1.5% -0.8%; } }
+@keyframes drift-left { to { translate: -1.6% -0.9%; } }
+@keyframes light-in { from { opacity: 0; scale: 0.1; } }
+@keyframes light { to { scale: 1.16; opacity: 0.86; } }
 
 /* Headings and cards settle into place as they scroll in. Browsers without this feature just show them. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    main h2:not(.scene h2), .protections li, .road li { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    main h2:not(.scene h2, .sheet h2), .road li { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
 @supports (animation-timeline: view()) {
@@ -202,27 +230,48 @@ h1 { font-size: clamp(3.25rem, min(8vw, 15svh), 7.75rem); line-height: 0.92; let
 .seen :is(.first-text, .pillars-line) { animation: rise 0.7s var(--out) 0.4s backwards; }
 @keyframes pillar-in { from { opacity: 0; translate: 0 9rem; } }
 
-/* Charter */
-.charter :focus-visible { outline-color: var(--white); }
-.charter { background: var(--blue); color: var(--white); padding-top: var(--section); }
-.charter-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem var(--gap); }
-.charter-side { position: sticky; top: calc(var(--nav) + 3rem); align-self: start; display: grid; gap: 1.5rem; justify-items: start; }
-.charter-side > p { max-width: 38ch; }
-.charter-side .small { color: #d5daff; }
-.charter-count { font-size: 1.3125rem; font-weight: 560; }
-.protections { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-.protections button { width: 100%; height: 100%; display: flex; gap: 0.9rem; padding: 1.35rem 1.35rem 1.25rem; border-radius: var(--r); background: #2f47ea; transition: background-color 0.25s, color 0.25s; }
-.protections strong { display: block; font-size: 1.375rem; font-weight: 640; line-height: 1.2; letter-spacing: -0.02em; }
-.meaning { display: block; margin-top: 0.35rem; color: #e3e7ff; line-height: 1.4; }
-.charter-more { margin-top: 1.5rem; }
-.tick { flex: none; width: 1.5rem; height: 1.5rem; border: 2px solid currentColor; border-radius: 50%; }
-.tick svg { display: block; padding: 2px; fill: none; stroke: var(--white); stroke-width: 3; }
-.tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s var(--out); }
+/* Charter: a sheet of paper that fills in by hand as protections are chosen */
+.charter { background: linear-gradient(var(--blue), #1226a8 45%, var(--ink)); color: var(--white); padding-top: var(--section); }
+.charter-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7.4fr); gap: 3rem clamp(2rem, 4vw, 4rem); }
+.sheet { position: sticky; top: calc(var(--nav) + 1.5rem); align-self: start; padding: 2.5rem 2.25rem 2rem; background: var(--white); color: var(--ink); border-radius: 0.4rem; rotate: -1.2deg; box-shadow: 0 1.5rem 3.5rem rgb(5 10 40 / 0.45), 0.6rem 0.7rem 0 -0.1rem #c7d0ff; }
+.sheet::before { content: ''; position: absolute; inset: 0.75rem; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -6px; border-radius: 0.2rem; pointer-events: none; }
+.sheet > * { position: relative; }
+.sheet h2 { font-size: clamp(2.5rem, 3.7vw, 3.5rem); text-align: center; }
+.sheet h2 span { position: relative; display: block; width: fit-content; margin-inline: auto; color: #d5142a; }
+.sheet h2 .brush { left: -6%; top: 94%; width: 112%; }
+.sheet-lead { margin-top: 1.6rem; font-size: 1.0625rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+.sheet-list { position: relative; container-type: inline-size; min-height: 18rem; margin-top: 1.1rem; background: linear-gradient(transparent calc(100% - 2px), #cdd5f5 0) 0 0 / 100% 1.8rem; }
+.sheet-list ul { display: grid; grid-template-rows: repeat(10, 1.8rem); grid-auto-flow: column; justify-content: start; column-gap: clamp(0.4rem, 5cqi, 1.75rem); }
+.sheet-list li, .sheet-hint { font: 400 min(1.25rem, 5.7cqi)/1.8rem 'Caveat Brush', cursive; color: var(--blue); white-space: nowrap; }
+.sheet-list li { animation: write 0.6s var(--out) backwards; }
+.sheet-hint { position: absolute; inset: 1.8rem 0 auto; font-size: 1.25rem; color: var(--soft); text-align: center; white-space: normal; }
+.sheet-sign { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.4rem; }
+.sheet-sign .count { margin-bottom: 0.6rem; font-weight: 560; }
+.sheet-sign .count strong { font-size: 1.5rem; font-weight: 700; }
+.seal { flex: none; width: 6.25rem; margin: -1.25rem -0.25rem -0.5rem 0; rotate: 9deg; opacity: 0.22; transition: opacity 0.3s; }
+.seal.on { opacity: 1; animation: stamp 0.45s var(--out); }
+.charter-note { align-self: center; padding-inline: 0.5rem; color: #d5daff; font-size: 0.9375rem; line-height: 1.4; }
+
+.protections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.protections button { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.45rem 0.7rem; align-content: start; width: 100%; height: 100%; padding: 0.9rem 0.9rem 0.8rem; border-radius: var(--r); background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); transition: background-color 0.25s, color 0.25s, translate 0.35s var(--out); }
+.protections .badge { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--white); color: var(--blue); transition: background-color 0.25s, color 0.25s; }
+.protections .badge svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.protections strong { font-size: 1.125rem; font-weight: 640; line-height: 1.15; letter-spacing: -0.015em; }
+.meaning { grid-column: 1 / -1; color: #e3e7ff; font-size: 1rem; line-height: 1.35; }
 .protections [aria-pressed='true'] { background: var(--white); color: var(--ink); }
 .protections [aria-pressed='true'] .meaning { color: var(--soft); }
-.protections [aria-pressed='true'] .tick { background: var(--blue); border-color: var(--blue); }
-.protections [aria-pressed='true'] path { stroke-dashoffset: 0; }
-@media (hover: hover) { .protections [aria-pressed='false']:hover { background: #142ac4; } }
+.protections [aria-pressed='true'] .badge { background: #d5142a; color: var(--white); animation: pop 0.4s var(--out); }
+@media (hover: hover) { .protections button:hover { translate: 0 -0.25rem; } .protections [aria-pressed='false']:hover { background: rgb(255 255 255 / 0.2); } }
+.charter-more, .charter-bar { display: none; }
+@media (max-width: 1279px) { .protections button { column-gap: 0.5rem; padding-inline: 0.7rem; } .protections .badge { width: 2.2rem; height: 2.2rem; } .protections .badge svg { width: 1.4rem; } .protections strong { font-size: 1rem; } }
+
+.waiting .sheet, .waiting .protections li { opacity: 0; }
+.seen .sheet { animation: sheet-in 0.9s var(--out) backwards; }
+.seen .protections li { animation: rise 0.5s var(--out) backwards; animation-delay: calc(var(--i) * 35ms + 0.2s); }
+@keyframes sheet-in { from { opacity: 0; translate: -5rem 3rem; rotate: -9deg; } }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+@keyframes stamp { from { opacity: 0; scale: 1.9; rotate: -14deg; } 60% { scale: 0.93; } }
+@keyframes pop { 40% { scale: 1.25; } }
 
 /* Laws */
 .laws { padding-top: var(--section); }
@@ -467,13 +516,22 @@ h1 { font-size: clamp(3.25rem, min(8vw, 15svh), 7.75rem); line-height: 0.92; let
   .rally-scene { position: relative; right: auto; left: 50%; translate: -50%; width: max(100%, 34rem); }
   .rally-call { position: relative; top: auto; right: auto; width: fit-content; margin: 1.25rem auto 1.5rem; font-size: 1.75rem; }
   .values li { padding: 0.5rem 1.25rem; }
-  h1 { font-size: min(14.6vw, 7rem); }
+  h1 { font-size: min(12.2vw, 5.5rem); }
+  .hero-grid { flex: none; padding-block: 2.25rem 0; }
+  .hero-text { width: auto; max-width: 38rem; }
   .hero-text > p { margin-block: 1.25rem 1.5rem; }
-  .hero-hands { width: 135%; margin: 0 0 0 -17.5%; }
+  .hero-text > .hero-motto { margin-block: 1.5rem 0; }
+  .reach { position: relative; inset: auto; flex: 1; min-height: max(17rem, 52vw); margin-bottom: var(--curve); }
+  .reach-stage { right: auto; left: 50%; top: 46%; width: max(112%, 36rem); translate: -51.7% -48%; mask-image: none; }
   .card-side { position: static; }
   .join:not(.is-done) .card-side { display: none; }
   .split-head, .charter-grid, .law-panel, .ind-grid, .join-grid, .road-grid { grid-template-columns: minmax(0, 1fr); }
-  .charter-side { position: static; }
+  .sheet { position: relative; top: auto; width: min(100%, 34rem); margin-inline: auto; }
+  .charter-more { display: flex; margin: 1.25rem auto 0; }
+  .protections:not(.all) li:nth-child(n + 10):not(.charter-note) { display: none; }
+  .charter-note { grid-column: 1 / -1; padding-top: 0.5rem; text-align: center; }
+  .charter-bar { position: sticky; z-index: 3; bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 0.5rem 0.5rem 0.5rem 1.4rem; border-radius: 99px; background: var(--white); color: var(--ink); font-weight: 600; box-shadow: 0 0.6rem 1.8rem rgb(5 10 40 / 0.5); animation: rise 0.35s var(--out); }
+  .charter-bar .btn { min-height: 2.9rem; }
   .road-globe { position: static; }
   .globe { width: min(88vw, 30rem); }
   .stage-picture { inset: var(--nav) 0 auto; width: 100%; height: min(56%, 100svh - var(--nav) - var(--curve) - 15rem); mask-image: linear-gradient(#000 70%, transparent); }
@@ -500,7 +558,15 @@ h1 { font-size: clamp(3.25rem, min(8vw, 15svh), 7.75rem); line-height: 0.92; let
   .pairs .tag { position: static; display: block; width: auto; height: auto; clip-path: none; font-size: 0.9375rem; font-weight: 560; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
   .road li { grid-template-columns: minmax(0, 1fr) 6rem; gap: 1rem; }
   .target b { font-size: 2.75rem; }
-  .protections, .fields, .dialog-body { grid-template-columns: minmax(0, 1fr); }
+  .protections { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .protections:not(.all) li:nth-child(n + 9):not(.charter-note) { display: none; }
+  .protections button { grid-template-columns: 1fr; padding: 0.8rem; }
+  .sheet { padding: 2.25rem 1.6rem 1.75rem; }
+  .sheet-sign { display: block; position: relative; }
+  .sheet-sign .btn { width: 100%; }
+  .sheet-sign .count { margin-bottom: 1.75rem; }
+  .seal { position: absolute; top: -0.9rem; right: 0; width: 5rem; margin: 0; }
+  .fields, .dialog-body { grid-template-columns: minmax(0, 1fr); }
   .dialog-body canvas { width: min(62%, 15rem); margin: 1.25rem auto 0; }
   .dialog-side { padding: 1rem 1.25rem 1.25rem; }
   .dialog-close { position: absolute; top: 0.75rem; right: 1.25rem; }

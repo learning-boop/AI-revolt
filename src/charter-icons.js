@@ -1,0 +1,23 @@
+// One line icon for each protection in the Charter, on a 24 x 24 square.
+export default {
+  'Human dignity': 'M12 4a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M4 9c3 3 5 3 8 3s5 0 8-3M9 21l1-9M15 21l-1-9M10.5 16h3',
+  Privacy: 'M6 11h12v9H6ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2',
+  'Human review': 'M9 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M3 20v-2a4 4 0 0 1 4-4h4M13 17l3 3 5-6',
+  Transparency: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7S5 17 2 12ZM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+  Explanation: 'M4 4h16v12h-8l-5 4v-4H4ZM10 8.5a2 2 0 1 1 2.5 2v1M12.5 13.5v.1',
+  Equality: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 10h8M8 14h8',
+  Consent: 'M5 3h10l4 4v14H5ZM8.5 13.5l2.5 2.5 4.5-5',
+  Identity: 'M3 5h18v14H3ZM8.5 9a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6M5.5 16c1-2 5-2 6 0M14.5 10H18M14.5 14H18',
+  'Digital safety': 'M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6ZM8.5 12l2.5 2.5 4.5-5',
+  'Child protection': 'M12 8a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 19c0-3 1.5-4 4-4s4 1 4 4M3 11l9-8 9 8M5 9.5V21h14V9.5',
+  'Fair employment': 'M3 8h18v12H3ZM9 8V5h6v3M3 13h18M12 12v2.5',
+  Education: 'M2 9l10-5 10 5-10 5ZM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6',
+  Accessibility: 'M11 3a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3M11 9v6h5l2.5 5M11 11h4.5M8.5 11.5a5 5 0 1 0 6 7',
+  'Honest information': 'M4 5h13v14H6a2 2 0 0 1-2-2ZM17 9h3v8a2 2 0 0 1-2 2M7 8.5h7M7 12h7M7 15.5h4',
+  'Intellectual property': 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11c.5.5.5 1 .5 1.5h6c0-.5 0-1 .5-1.5A6 6 0 0 0 12 3',
+  Accountability: 'M12 4v16M8 20h8M5 7h14M5 7l-3 7h6ZM19 7l-3 7h6Z',
+  Remedy: 'M4 12a8 8 0 1 1 2.5 5.8M4 20v-4.5h4.5M12 8v4.5l3 2',
+  Safety: 'M12 3l10 18H2ZM12 10v5M12 18v.1',
+  'Democratic participation': 'M4 12h16v9H4ZM8 12V3h8v9M10.5 7.5l1.2 1.2 2-2.4M9 15.5h6',
+  Environment: 'M5 19C4 10 9 4 20 4c1 11-5 16-13 14M4 21c2-6 6-9 11-11',
+}
