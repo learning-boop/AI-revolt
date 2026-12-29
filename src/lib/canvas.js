@@ -3,7 +3,7 @@ export const FONT = '"Anek Latin Variable", Arial, sans-serif'
 
 export async function fontsReady() {
   try {
-    await Promise.all([document.fonts.load(`800 40px ${FONT}`), document.fonts.load(`500 40px ${FONT}`)])
+    await Promise.all([document.fonts.load(`800 40px ${FONT}`), document.fonts.load(`500 40px ${FONT}`), document.fonts.load('40px "Caveat Brush"')])
   } catch { /* the fallback font is fine */ }
 }
 

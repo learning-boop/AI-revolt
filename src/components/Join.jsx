@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { FAR, FIRST, FRONT, MID, SECOND } from '../crowd.js'
 import { CAMPAIGNS, EMAIL, MEMBERSHIPS, PROTECTIONS } from '../content.js'
 import { copyText, whatsappLink } from '../lib/share.js'
 import { fetchCount, LIMITS, sendSignature, SIGN_ENDPOINT, validateSignature } from '../lib/signature.js'
+import useScene from '../lib/useScene.js'
+import Brush from './Brush.jsx'
 import CountryField from './CountryField.jsx'
 import PledgeCard from './PledgeCard.jsx'
 
 const ORDER = ['name', 'email', 'country', 'consent']
 const SHOW_COUNT_FROM = 50
+const TYPE_ICONS = {
+  'Global citizen': 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9',
+  Student: 'M2 9l10-5 10 5-10 5ZM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M22 9v6',
+  Professional: 'M3 8h18v12H3ZM9 8V5h6v3M3 13h18M12 12v2.5',
+  Institution: 'M3 9l9-6 9 6ZM5.5 9v9M10 9v9M14 9v9M18.5 9v9M3 20.5h18',
+  'Partner organisation': 'M8 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6M16 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6M2.5 19c0-4 2-5.5 5.5-5.5 1.5 0 3 .4 4 1.3 1-.9 2.5-1.3 4-1.3 3.5 0 5.5 1.5 5.5 5.5',
+}
 
 function mailto({ name, email, country, type, protections, campaign, updates }) {
   const slogan = CAMPAIGNS.find(([id]) => id === campaign)?.[1]
@@ -21,6 +31,7 @@ function mailto({ name, email, country, type, protections, campaign, updates }) 
 }
 
 export default function Join({ chosen, toggle, campaign, setCampaign }) {
+  const scene = useScene()
   const [type, setType] = useState(MEMBERSHIPS[0])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -84,7 +95,7 @@ export default function Join({ chosen, toggle, campaign, setCampaign }) {
   const site = () => `${window.location.origin}/`
 
   return (
-    <section className={`join ${done ? 'is-done' : ''}`} id="join" aria-labelledby="join-title">
+    <section className={`join ${done ? 'is-done' : ''} ${scene.className}`} id="join" aria-labelledby="join-title" ref={scene.ref}>
       <div className="wrap join-grid">
         {done ? (
           <div className="thanks">
@@ -103,7 +114,7 @@ export default function Join({ chosen, toggle, campaign, setCampaign }) {
           </div>
         ) : (
           <div>
-            <h2 id="join-title">Stand for humanity.</h2>
+            <h2 id="join-title">Stand for <span>humanity.<Brush /></span></h2>
             <p>{count >= SHOW_COUNT_FROM ? `${count.toLocaleString('en-IN')} people have signed. Add your name.` : 'Be one of our first thousand signatories.'}</p>
             <form onSubmit={submit} onFocus={() => { started.current ||= Date.now() }} noValidate>
               <fieldset>
@@ -112,7 +123,7 @@ export default function Join({ chosen, toggle, campaign, setCampaign }) {
                   {MEMBERSHIPS.map((m) => (
                     <label key={m}>
                       <input type="radio" name="type" value={m} checked={type === m} onChange={() => setType(m)} />
-                      <span>{m}</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={TYPE_ICONS[m]} /></svg>{m}</span>
                     </label>
                   ))}
                 </div>
@@ -161,7 +172,7 @@ export default function Join({ chosen, toggle, campaign, setCampaign }) {
                 <p className="small">Read <a href="/privacy/">how we handle your details</a>.</p>
               </div>
 
-              <button className="btn btn-ink" type="submit" aria-disabled={state === 'sending'}>{state === 'sending' ? 'Signing…' : 'Sign the Charter'}</button>
+              <button className="btn btn-blue" type="submit" aria-disabled={state === 'sending'}>{state === 'sending' ? 'Signing…' : 'Sign the Charter'}</button>
               {failure && <p className="error" role="alert">{failure}</p>}
               {!SIGN_ENDPOINT && (
                 <p className="small" role="status">
@@ -174,10 +185,17 @@ export default function Join({ chosen, toggle, campaign, setCampaign }) {
           </div>
         )}
         <div className="card-side">
-          <PledgeCard ref={card} name={name} country={country} type={type} />
           <p>Your card, made with your name.</p>
+          <div className="pledge-sign">
+            <PledgeCard ref={card} name={name} country={country} type={type} sealed={consent || done} />
+          </div>
         </div>
       </div>
+      <svg className="join-crowd" viewBox="0 0 2224 460" aria-hidden="true">
+        {[[FAR, '#3049ea'], [MID, '#2238c4'], [FRONT, '#182891'], [SECOND, '#101b5e'], [FIRST, '#0b1136']].map(([d, fill], i) => (
+          <path key={fill} d={d} fill={fill} style={{ '--d': i }} />
+        ))}
+      </svg>
     </section>
   )
 }
