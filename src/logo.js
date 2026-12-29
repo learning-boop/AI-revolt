@@ -1,0 +1,21 @@
+// The AI REVOLT logo as shapes, so it never depends on a font. After a change here, run
+// `node scripts/make-logo.mjs` to write the browser tab icon and the files in brand/.
+
+// The symbol, on a 100 x 100 square: a person with raised arms inside a shield.
+export const SHIELD = 'M50 6L89 21V49C89 71 74 87 50 96C26 87 11 71 11 49V21Z'
+export const PERSON = 'M41.2 34.5a8.8 8.8 0 1 0 17.6 0a8.8 8.8 0 1 0-17.6 0ZM22.5 27C28.5 40 38 48 50 48S71.5 40 77.5 27C78.5 47 59.5 52 57.6 81.5L50 85L42.4 81.5C40.5 52 21.5 47 22.5 27Z'
+
+// The person alone, for very small sizes.
+export const PERSON_ALONE = 'M37 24a13 13 0 1 0 26 0a13 13 0 1 0-26 0ZM6 12C16 34 31 45 50 45S84 34 94 12C97 46 66 50 62 95H38C34 50 3 46 6 12Z'
+
+// The name, 910 wide. Capitals run from 0 to 100; the power button runs from -10 to 105.
+export const LETTERS = [
+  'M0 100L45 0H85L130 100H99L91 81H39L31 100ZM48 59H82L65 19Z',
+  'M140 0H168V100H140Z',
+  'M218 0H294C320 0 333 12 333 33C333 50 325 60 310 64L336 100H303L280 67H246V100H218ZM246 23V45H290C299 45 304 41 304 34S299 23 290 23Z',
+  'M348 0H450V23H376V38H444V60H376V77H450V100H348Z',
+  'M456 0H487L521 70L555 0H586L539 100H503Z',
+  'M710 0H738V76H806V100H710Z',
+  'M794 0H910V24H866V100H838V24H794Z',
+].join('')
+export const POWER = 'M663-.8A55 55 0 1 1 621-.8V24.5A33 33 0 1 0 663 24.5ZM631 1A11 11 0 0 1 653 1V41A11 11 0 0 1 631 41Z'

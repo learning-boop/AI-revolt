@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Draws the static crowd picture, shown before (or instead of) WebGL. With the dev server
+     running, open /scripts/scenes.html and save the data URL as public/scenes/people.webp. -->
+<script type="module">
+  import { paintCrowd, rng } from '/src/particles/shapes.js'
+  const make = (id, w, h, quality, draw) => {
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h })
+    draw(c.getContext('2d'))
+    const pre = document.createElement('pre')
+    pre.id = id
+    pre.textContent = c.toDataURL('image/webp', quality)
+    document.body.append(pre)
+  }
+  make('people', 1800, 920, 0.8, (g) => {
+    g.scale(2, 2)
+    paintCrowd(g, rng(7), ['#0b0c10', '#8a9bff', '#1b34e0'])
+  })
+</script>

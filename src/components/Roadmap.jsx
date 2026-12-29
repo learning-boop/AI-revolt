@@ -1,35 +1,41 @@
 import { useRef } from 'react'
-import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { reducedMotion } from '../motion.js'
 import { ROADMAP } from '../content.js'
+import Globe from './Globe.jsx'
 
 export default function Roadmap() {
   const root = useRef(null)
+  const progress = useRef(0)
+
+  // The globe's lines spread as the list of phases scrolls past.
   useGSAP(() => {
-    if (reducedMotion) return
-    gsap.fromTo('.road-line', { scaleY: 0 }, {
-      scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: '.road', start: 'top 60%', end: 'bottom 60%', scrub: true },
-    })
+    const set = (s) => { progress.current = s.progress * 5 }
+    ScrollTrigger.create({ trigger: '.road', start: 'top 80%', end: 'bottom 80%', onUpdate: set, onRefresh: set })
   }, { scope: root })
 
   return (
-    <section className="roadmap wrap" id="roadmap" ref={root} aria-labelledby="road-title">
-      <div className="road-side">
+    <section className="roadmap" id="roadmap" ref={root} aria-labelledby="road-title">
+      <div className="wrap split-head">
         <h2 id="road-title">From Vijayawada to 50 countries in 24 months.</h2>
         <p>These are our targets, not promises. They depend on funding, credible partners and people like you.</p>
       </div>
-      <div className="road">
-        <span className="road-line" aria-hidden="true" />
-        <ol>
-        {ROADMAP.map(([when, name, text]) => (
-          <li key={name}>
-            <p className="when">{when}</p>
-            <h3>{name}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
+      <div className="wrap road-grid">
+        <div className="road-globe">
+          <Globe progress={progress} />
+          <p className="small">Cities shown are illustrative. Chapters are not open yet.</p>
+        </div>
+        <ol className="road">
+          {ROADMAP.map(([when, name, text, figure, unit]) => (
+            <li key={name}>
+              <div>
+                <p className="when">{when}</p>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </div>
+              <p className="target"><b>{figure}</b> {unit}</p>
+            </li>
+          ))}
         </ol>
       </div>
     </section>

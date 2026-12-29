@@ -1,14 +1,15 @@
 // All site copy lives here. Edit this file to change the words on the page.
 
 // Confirm this mailbox is live before launch: every form and contact link uses it.
+export const CHANGE_URL = 'https://change-ngo.vercel.app/'
 export const EMAIL = 'hello@airevolt.org'
 
 export const NAV = [
-  ['Pillars', '#pillars'],
-  ['Charter', '#charter'],
-  ['AI Law Watch', '#laws'],
-  ['Campaigns', '#campaigns'],
-  ['Roadmap', '#roadmap'],
+  ['Pillars', '/#pillars'],
+  ['Campaigns', '/#campaigns'],
+  ['Charter', '/#charter'],
+  ['AI Law Watch', '/#laws'],
+  ['Roadmap', '/#roadmap'],
 ]
 
 export const TENSIONS = [
@@ -66,11 +67,11 @@ export const JURISDICTIONS = [
     name: 'India',
     summary: 'AI guidelines plus general laws that reach AI. The government is now asking whether an AI-specific law is needed.',
     rows: [
-      ['Digital Personal Data Protection Act, 2023', 'Personal data, consent and privacy', 'Law, phased in'],
+      ['Digital Personal Data Protection Act, 2023', 'Personal data, consent and privacy', 'Law, phased in', 'partial'],
       ['IT Amendment Rules, 2026', 'Labels and safeguards for synthetic content and deepfakes', 'In force since 20 February 2026'],
       ['Information Technology Act, 2000', 'Cybercrime, electronic records and platforms', 'In force'],
       ['Consumer Protection Act, 2019', 'Misleading and unfair practices, including those using AI', 'In force'],
-      ['India AI Governance Guidelines, 2025', 'National framework for safe and inclusive AI', 'Guidance, not law'],
+      ['India AI Governance Guidelines, 2025', 'National framework for safe and inclusive AI', 'Guidance, not law', 'soft'],
     ],
     source: ['MeitY consultation paper', 'https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf'],
   },
@@ -79,9 +80,9 @@ export const JURISDICTIONS = [
     summary: 'One comprehensive, risk-based law. The higher the risk to people, the stricter the duties.',
     rows: [
       ['Unacceptable risk', 'Certain AI practices are banned', 'Applies now'],
-      ['Limited risk', 'People must be told about certain AI uses', 'Phasing in since August 2026'],
-      ['High risk, standalone systems', 'Strict requirements and safeguards', 'From 2 December 2027'],
-      ['High risk, inside regulated products', 'Strict requirements and safeguards', 'From 2 August 2028'],
+      ['Limited risk', 'People must be told about certain AI uses', 'Phasing in since August 2026', 'partial'],
+      ['High risk, standalone systems', 'Strict requirements and safeguards', 'From 2 December 2027', 'partial'],
+      ['High risk, inside regulated products', 'Strict requirements and safeguards', 'From 2 August 2028', 'partial'],
     ],
     source: ['AI Act, Regulation 2024/1689', 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj'],
   },
@@ -91,7 +92,7 @@ export const JURISDICTIONS = [
     rows: [
       ['Consumer protection', 'Deceptive AI practices', 'Existing federal law'],
       ['Civil rights', 'Discrimination, including automated decisions', 'Existing federal law'],
-      ['State AI laws', 'Deepfakes, elections, employment and privacy', 'Varies by state'],
+      ['State AI laws', 'Deepfakes, elections, employment and privacy', 'Varies by state', 'partial'],
     ],
   },
   {
@@ -108,9 +109,9 @@ export const JURISDICTIONS = [
     name: 'International',
     summary: 'One treaty that binds the states that join it, and two sets of shared principles.',
     rows: [
-      ['Council of Europe Framework Convention on AI', 'Human rights, democracy and the rule of law', 'Treaty, binds its parties'],
-      ['UNESCO Recommendation on the Ethics of AI', 'Dignity, equality, privacy and sustainability', 'Recommendation, not binding'],
-      ['OECD AI Principles', 'Trustworthy, transparent and accountable AI', 'Policy principles'],
+      ['Council of Europe Framework Convention on AI', 'Human rights, democracy and the rule of law', 'Treaty, binds its parties', 'partial'],
+      ['UNESCO Recommendation on the Ethics of AI', 'Dignity, equality, privacy and sustainability', 'Recommendation, not binding', 'soft'],
+      ['OECD AI Principles', 'Trustworthy, transparent and accountable AI', 'Policy principles', 'soft'],
     ],
     source: ['Council of Europe', 'https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence'],
   },
@@ -131,26 +132,27 @@ export const LAW_AGENDA = [
   ['Creative rights', 'Settle training data and ownership'],
 ]
 
+// [id used in links, slogan, one-line explanation, colour]
 export const CAMPAIGNS = [
-  ['AI for humans. Not humans for AI.', 'Humanity First, our flagship campaign.', 'red'],
-  ['My child is not an algorithm', 'Child safety and protection from online manipulation.', 'white'],
-  ['My job. My future.', 'Public dialogue on automation and reskilling.', 'blue'],
-  ['Stop AI deepfake abuse', 'Action against impersonation, fraud and fake intimate media.', 'ink'],
-  ['Know when AI decides', 'Disclosure and explanations when AI affects your life.', 'white'],
-  ['Human before machine', 'Real human oversight in high-impact decisions.', 'red'],
-  ['AI for everyone', 'AI education and tools for underserved communities.', 'blue'],
-  ['My data. My rights.', 'Privacy, consent and personal data awareness.', 'white'],
-  ['Truth in the age of AI', 'Media literacy, verification and misinformation awareness.', 'ink'],
-  ['The Humanity Pact', 'Citizens, companies and institutions sign the Charter.', 'red'],
+  ['ai-for-humans', 'AI for humans. Not humans for AI.', 'Humanity First, our flagship campaign.', 'blue'],
+  ['my-child', 'My child is not an algorithm', 'Child safety and protection from online manipulation.', 'white'],
+  ['my-job', 'My job. My future.', 'Public dialogue on automation and reskilling.', 'sky'],
+  ['stop-deepfakes', 'Stop AI deepfake abuse', 'Action against impersonation, fraud and fake intimate media.', 'red'],
+  ['know-when-ai-decides', 'Know when AI decides', 'Disclosure and explanations when AI affects your life.', 'white'],
+  ['human-before-machine', 'Human before machine', 'Real human oversight in high-impact decisions.', 'blue'],
+  ['ai-for-everyone', 'AI for everyone', 'AI education and tools for underserved communities.', 'sky'],
+  ['my-data', 'My data. My rights.', 'Privacy, consent and personal data awareness.', 'white'],
+  ['truth', 'Truth in the age of AI', 'Media literacy, verification and misinformation awareness.', 'ink'],
+  ['humanity-pact', 'The Humanity Pact', 'Citizens, companies and institutions sign the Charter.', 'blue'],
 ]
 
 export const SEATS = [
   ['Independent chairperson', 1, '#ffffff'],
-  ['AI and technology', 2, '#e3172d'],
-  ['Human rights and law', 2, '#5b72ff'],
-  ['Education and social development', 2, '#ffffff'],
-  ['Youth', 2, '#e3172d'],
-  ['Civil society', 2, '#5b72ff'],
+  ['AI and technology', 2, '#4f66ff'],
+  ['Human rights and law', 2, '#c7d0ff'],
+  ['Education and social development', 2, '#8a9bff'],
+  ['Youth', 2, '#4f66ff'],
+  ['Civil society', 2, '#c7d0ff'],
 ]
 
 export const RULES = [
@@ -161,11 +163,11 @@ export const RULES = [
 ]
 
 export const ROADMAP = [
-  ['Months 1 to 3', 'Foundation', 'Approve the founding charter, set up interim governance and recruit 25 founding advisors and volunteers.'],
-  ['Months 4 to 6', 'India launch', 'Start in Vijayawada. Hold the first national conference, open 10 city chapters and launch the AI Humanity Academy.'],
-  ['Months 7 to 12', 'International expansion', 'Recruit country coordinators, open the AI Humanity Observatory and publish the first AI and Humanity Report.'],
-  ['Months 13 to 18', 'Independent institution', 'Establish independent legal governance, build 25 country networks and launch AI Voice worldwide.'],
-  ['Months 19 to 24', 'Global movement', 'Reach 50 country networks and hold the first Global AI REVOLT Summit.'],
+  ['Months 1 to 3', 'Foundation', 'Approve the founding charter, set up interim governance and recruit advisors and volunteers.', '25', 'founding advisors and volunteers'],
+  ['Months 4 to 6', 'India launch', 'Start in Vijayawada. Hold the first national conference, open city chapters and launch the AI Humanity Academy.', '10', 'city chapters'],
+  ['Months 7 to 12', 'International expansion', 'Recruit country coordinators, open the AI Humanity Observatory and publish its first findings.', '1st', 'AI and Humanity Report'],
+  ['Months 13 to 18', 'Independent institution', 'Establish independent legal governance and launch AI Voice worldwide.', '25', 'country networks'],
+  ['Months 19 to 24', 'Global movement', 'Hold the first Global AI REVOLT Summit and launch the Humanity Pact internationally.', '50', 'country networks'],
 ]
 
 export const DECLARATION =

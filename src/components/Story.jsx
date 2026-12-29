@@ -1,93 +1,50 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { useRef } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { reducedMotion } from '../motion.js'
+import { PHOTOS } from '../photos.js'
+import Photo from './Photo.jsx'
 
-// three.js is a separate chunk: it downloads early but never blocks the headline.
-const particles = import('../particles/ParticleField.js')
-particles.catch(() => {}) // handled where it is used
+const clamp = (v) => Math.max(0, Math.min(1, v))
 
-const ease = gsap.parseEase('power2.inOut')
-
+// A face covered in projected characters fades into raised hands as the visitor scrolls.
 export default function Story() {
   const root = useRef(null)
-  const canvas = useRef(null)
-  const field = useRef(null)
-  const progress = useRef(0)
-
-  useEffect(() => {
-    let dead = false
-    particles
-      .then(({ ParticleField }) => {
-        if (dead) return
-        field.current = new ParticleField(canvas.current, { still: reducedMotion })
-        field.current.progress = progress.current
-      })
-      .catch((e) => console.warn('Particle scene unavailable:', e.message))
-    return () => {
-      dead = true
-      field.current?.dispose()
-      field.current = null
-    }
-  }, [])
 
   useGSAP(() => {
+    const texts = root.current.querySelectorAll('.scene')
+    // With reduced motion nothing is pinned: both photos and both texts are shown.
     if (reducedMotion) return
-    const scenes = gsap.utils.toArray('.scene')
-    const apply = (raw) => {
-      // Hold on each scene, then travel to the next.
-      const x = Math.min(raw * 3, 2.9999)
-      const i = Math.floor(x)
-      const p = i + ease(gsap.utils.clamp(0, 1, (x - i - 0.3) / 0.45))
-      progress.current = p
-      if (field.current) field.current.progress = p
-      scenes.forEach((el, n) => {
-        const d = p - n
-        const o = gsap.utils.clamp(0, 1, 1 - Math.abs(d) * 2.6)
-        el.style.opacity = o
-        el.style.transform = `translate3d(0, ${-d * 90}px, 0)`
-        el.style.visibility = o < 0.01 ? 'hidden' : 'visible'
+    const hands = root.current.querySelector('.stage-picture img:last-child')
+    const apply = ({ progress }) => {
+      const t = clamp((progress - 0.25) / 0.45)
+      hands.style.opacity = t
+      texts.forEach((el, i) => {
+        const seen = clamp(1 - Math.abs(t - i) * 2)
+        el.style.opacity = seen
+        el.style.visibility = seen < 0.01 ? 'hidden' : 'visible'
+        el.style.transform = `translateY(${(i - t) * 60}px)`
       })
     }
-    ScrollTrigger.create({
-      trigger: root.current,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (s) => apply(s.progress),
-      onRefresh: (s) => apply(s.progress),
-    })
+    ScrollTrigger.create({ trigger: root.current, start: 'top top', end: 'bottom bottom', onUpdate: apply, onRefresh: apply })
   }, { scope: root })
 
   return (
-    <section ref={root} className={`story ${reducedMotion ? 'is-still' : ''}`} aria-label="Introduction">
+    <section className="story" ref={root} aria-label="Why this movement exists">
       <div className="stage">
-        <div className="field"><canvas ref={canvas} aria-hidden="true" /></div>
-
-        <div className="scene scene-1">
-          <h1>
-            <span>AI must</span> <span>serve</span> <span className="stretch">humanity.</span>
-          </h1>
-          <p>We are an independent global movement for human-centred AI. Not against the technology. For the people it affects.</p>
-          <div className="actions">
-            <a className="btn btn-red" href="#join">Join the movement</a>
-            <a className="link" href="#charter">Read the Charter</a>
+        <div className="stage-picture">
+          <Photo photo={{ ...PHOTOS.scan, focus: '50% 22%' }} sizes="(max-width: 899px) 100vw, 68vw" />
+          <Photo photo={{ ...PHOTOS.hands, focus: '72% 30%' }} sizes="(max-width: 899px) 100vw, 68vw" />
+        </div>
+        <div className="wrap stage-text">
+          <div className="scene">
+            <h2>Machines now help decide.</h2>
+            <p>AI is changing how we work, learn, communicate, create and live. Much of it happens where nobody can see.</p>
           </div>
-        </div>
-
-        <div className="scene scene-2">
-          <h2>Machines now help decide.</h2>
-          <p>AI is changing how we work, learn, communicate, create and live. Much of it happens where nobody can see.</p>
-        </div>
-
-        <div className="scene scene-3">
-          <h2>People must have the last word.</h2>
-          <p>Citizens, students, scientists, workers and governments, shaping the rules together.</p>
-        </div>
-
-        <div className="scene scene-4">
-          <h2>Humanity and technology, moving forward together.</h2>
-          <p>Don’t fear AI. Shape its future.</p>
+          <div className="scene">
+            <h2>People must have the last word.</h2>
+            <p>Citizens, students, scientists, workers and governments, shaping the rules together.</p>
+          </div>
         </div>
       </div>
     </section>

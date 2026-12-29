@@ -1,11 +1,12 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CONSULTATION, JURISDICTIONS, LAWS_CHECKED, LAW_AGENDA } from '../content.js'
 
 export default function LawWatch() {
   const [tab, setTab] = useState(0)
   const tabs = useRef([])
   const place = JURISDICTIONS[tab]
-  const daysLeft = Math.ceil((new Date(CONSULTATION.closes) - Date.now()) / 86400000)
+  const [daysLeft, setDaysLeft] = useState(0) // worked out in the browser: the page itself is pre-rendered
+  useEffect(() => setDaysLeft(Math.ceil((new Date(CONSULTATION.closes) - Date.now()) / 86400000)), [])
 
   const onKey = (e) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
@@ -46,14 +47,19 @@ export default function LawWatch() {
         <p className="law-summary">{place.summary}</p>
         <div>
           <dl>
-            {place.rows.map(([law, covers, status], i) => (
+            {place.rows.map(([law, covers, status, force = 'full'], i) => (
               <div key={law} style={{ '--i': i }}>
                 <dt>{law}</dt>
                 <dd>{covers}</dd>
-                <dd className="status">{status}</dd>
+                <dd className="status"><i className={`force ${force}`} aria-hidden="true" />{status}</dd>
               </div>
             ))}
           </dl>
+          <p className="key" aria-hidden="true">
+            <span><i className="force full" />Binding</span>
+            <span><i className="force partial" />Partly binding, or not yet</span>
+            <span><i className="force soft" />Guidance only</span>
+          </p>
           <p className="small">
             Last checked {LAWS_CHECKED}. General information, not legal advice.
             {place.source && <> Source: <a href={place.source[1]} target="_blank" rel="noreferrer">{place.source[0]}</a>.</>}

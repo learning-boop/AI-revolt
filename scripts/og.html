@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- The share image. With the dev server running, open /scripts/og.html at 1200 x 630 and save a screenshot as public/og.png. -->
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #1b34e0; color: #fff; font-family: 'Anek Latin Variable'; }
+  i { position: absolute; width: 760px; height: 760px; right: -170px; top: -20px; border-radius: 50%; background: #3f57f5; }
+  #symbol { position: absolute; right: 92px; top: 105px; width: 345px; }
+  #name { position: absolute; left: 74px; bottom: 98px; width: 330px; }
+  h1 { position: absolute; left: 70px; top: 76px; font-size: 118px; line-height: .98; font-weight: 700; letter-spacing: -.045em; }
+  p { position: absolute; left: 74px; bottom: 44px; font-size: 30px; font-weight: 600; }
+</style>
+<i></i>
+<svg id="symbol" viewBox="8 0 84 102"></svg>
+<svg id="name" viewBox="0 -12 910 120"></svg>
+<h1>AI must<br>serve<br>humanity.</h1>
+<p>Sign the Humanity Charter.</p>
+<script type="module">
+  import '@fontsource-variable/anek-latin/wdth.css'
+  import { LETTERS, PERSON, POWER, SHIELD } from '/src/logo.js'
+  symbol.innerHTML = `<path d="${SHIELD}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="${PERSON}" fill="#fff"/>`
+  document.getElementById('name').innerHTML = `<path d="${LETTERS}${POWER}" fill="#fff" fill-rule="evenodd"/>`
+</script>

@@ -2,39 +2,25 @@ import { useCallback, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
-import { reducedMotion } from './motion.js'
 import Nav from './components/Nav.jsx'
+import Hero from './components/Hero.jsx'
 import Story from './components/Story.jsx'
 import Tension from './components/Tension.jsx'
 import Pillars from './components/Pillars.jsx'
+import March from './components/March.jsx'
 import Charter from './components/Charter.jsx'
 import LawWatch from './components/LawWatch.jsx'
-import March from './components/March.jsx'
 import Independence from './components/Independence.jsx'
 import Roadmap from './components/Roadmap.jsx'
 import Declaration from './components/Declaration.jsx'
 import Join from './components/Join.jsx'
 import Footer from './components/Footer.jsx'
+import Wave from './components/Wave.jsx'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-function useSmoothScroll() {
-  useEffect(() => {
-    if (reducedMotion) return
-    const lenis = new Lenis({ anchors: { offset: -64 }, lerp: 0.12 })
-    const raf = (t) => lenis.raf(t * 1000)
-    lenis.on('scroll', ScrollTrigger.update)
-    gsap.ticker.add(raf)
-    gsap.ticker.lagSmoothing(0)
-    return () => {
-      gsap.ticker.remove(raf)
-      lenis.destroy()
-    }
-  }, [])
-
-  // Accordions and tabs change the page height, so trigger positions need a refresh.
+// Accordions and tabs change the page height, so trigger positions need a refresh.
+function useTriggerRefresh() {
   useEffect(() => {
     let timer
     let height = document.body.scrollHeight
@@ -56,8 +42,9 @@ function useSmoothScroll() {
 }
 
 export default function App() {
-  useSmoothScroll()
+  useTriggerRefresh()
   const [chosen, setChosen] = useState([])
+  const [campaign, setCampaign] = useState('')
   const toggle = useCallback(
     (name) => setChosen((c) => (c.includes(name) ? c.filter((x) => x !== name) : [...c, name])),
     [],
@@ -65,19 +52,30 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#pillars">Skip to content</a>
+      <a className="skip" href="#main">Skip to content</a>
       <Nav />
-      <main id="top">
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Wave to="ink" shape={0} />
         <Story />
+        <Wave to="white" shape={2} />
         <Tension />
         <Pillars />
+        <Wave to="mist" shape={2} />
+        <March onSupport={setCampaign} />
+        <Wave to="blue" shape={0} />
         <Charter chosen={chosen} toggle={toggle} />
+        <Wave to="white" shape={1} />
         <LawWatch />
-        <March />
+        <Wave to="ink" shape={2} />
         <Independence />
+        <Wave to="mist" shape={0} />
         <Roadmap />
+        <Wave to="white" shape={1} />
         <Declaration />
-        <Join chosen={chosen} toggle={toggle} />
+        <Wave to="blue" shape={2} />
+        <Join chosen={chosen} toggle={toggle} campaign={campaign} setCampaign={setCampaign} />
+        <Wave to="ink" shape={0} />
       </main>
       <Footer />
     </>

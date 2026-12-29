@@ -1,6 +1,11 @@
-import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/archivo/wdth.css'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import '@fontsource-variable/anek-latin/wdth.css'
 import './styles.css'
 import App from './App.jsx'
+import Privacy from './Privacy.jsx'
 
-createRoot(document.getElementById('root')).render(<App />)
+const root = document.getElementById('root')
+const page = root.dataset.page === 'privacy' ? <Privacy /> : <App />
+// Built pages already contain their HTML; the dev server starts empty.
+if (root.firstElementChild) hydrateRoot(root, page)
+else createRoot(root).render(page)
