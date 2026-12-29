@@ -65,7 +65,8 @@ p { text-wrap: pretty; }
   .btn-outline:hover { background: var(--white); color: var(--ink); }
   .btn-white:hover { background: var(--ink); color: var(--white); }
   .btn-ink:hover { background: var(--white); color: var(--ink); }
-  a.link:hover, .consult:hover .link { text-decoration-color: var(--blue); }
+  .consult:hover .btn { background: var(--sky); }
+  a.link:hover { text-decoration-color: var(--blue); }
 }
 
 /* Nav */
@@ -273,36 +274,56 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
 @keyframes stamp { from { opacity: 0; scale: 1.9; rotate: -14deg; } 60% { scale: 0.93; } }
 @keyframes pop { 40% { scale: 1.25; } }
 
-/* Laws */
+/* Laws: a globe that turns to the chosen place, and its rules beside it */
 .laws { padding-top: var(--section); }
-.consult { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 2.5rem; margin-top: 2.5rem; padding: 1.25rem 1.75rem; background: var(--mist); border-radius: var(--r); text-decoration: none; font-size: 1.1875rem; }
-.consult-days { color: #c80f24; font-weight: 640; white-space: nowrap; }
-.consult-days b { font-size: 2.5rem; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
-.places { display: flex; gap: 2.25rem; margin-top: 3rem; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: none; }
-.places button { flex: none; min-height: 52px; font-size: 1.3125rem; font-weight: 600; letter-spacing: -0.015em; color: var(--soft); border-bottom: 3px solid transparent; white-space: nowrap; }
-.places button:focus-visible { outline-offset: -3px; }
-.places button:hover { color: var(--ink); }
-.places [aria-selected='true'] { color: var(--blue); border-color: var(--blue); }
-.law-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem var(--gap); margin-top: 2rem; min-height: 23rem; }
-.law-summary { font-size: 1.3125rem; line-height: 1.4; max-width: 26ch; animation: rise 0.6s var(--out) backwards; }
-.law-panel dl > div { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: 0.25rem 1.5rem; padding-block: 1.05rem; border-top: 1px solid var(--rule); animation: rise 0.6s var(--out) calc(var(--i) * 50ms) backwards; }
-.law-panel dt { font-weight: 680; }
-.law-panel dd { color: var(--soft); }
-.law-panel .status { color: var(--ink); font-weight: 560; }
-.law-panel .status { display: flex; align-items: baseline; gap: 0.65rem; }
-.force { flex: none; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--blue); }
-.force.full { background: var(--blue); }
-.force.partial { background: linear-gradient(90deg, var(--blue) 50%, transparent 50%); }
-.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; padding-block: 1.1rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; }
-.key span { display: inline-flex; align-items: center; gap: 0.55rem; }
-.law-panel .small { color: var(--soft); border-top: 1px solid var(--rule); padding-top: 1rem; }
+.laws h2 span { position: relative; display: inline-block; color: #d5142a; }
+.laws h2 .brush { left: -4%; top: 90%; width: 108%; }
+.consult { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 2rem; margin-top: 3rem; padding: 1.25rem 1.75rem 1.25rem 1.25rem; background: linear-gradient(100deg, var(--ink), #1a2c9c); color: var(--white); border-radius: var(--r); text-decoration: none; font-size: 1.25rem; line-height: 1.4; }
+.consult > span:nth-child(2) { max-width: 46ch; }
+.consult-days { display: grid; justify-items: center; min-width: 6.5rem; padding: 1.4rem 0.9rem 0.6rem; background: linear-gradient(#d5142a 0.85rem, var(--white) 0); color: var(--ink); border-radius: 0.5rem; font-size: 1rem; font-weight: 640; line-height: 1.2; white-space: nowrap; }
+.consult-days b { font-size: 2.75rem; line-height: 0.95; font-weight: 800; letter-spacing: -0.04em; }
+.places { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 3.25rem; }
+.places button { min-height: 48px; padding: 0.4rem 1.35rem; font-size: 1.125rem; font-weight: 620; letter-spacing: -0.015em; color: var(--ink); background: var(--mist); border-radius: 99px; transition: background-color 0.25s, color 0.25s; }
+.places button:hover { background: var(--sky); }
+.places [aria-selected='true'], .places [aria-selected='true']:hover { background: var(--blue); color: var(--white); }
+.law-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; margin-top: 2rem; }
+.law-globe { position: relative; margin-inline: -3%; }
+.law-globe canvas { display: block; width: 100%; aspect-ratio: 1; filter: drop-shadow(0 1.75rem 1.75rem rgb(27 52 224 / 0.25)); }
+.law-pin { position: absolute; left: 50%; top: 50%; width: 1.1rem; height: 1.1rem; translate: -50% -50%; border-radius: 50%; background: #d5142a; box-shadow: 0 0 0 0.25rem var(--white); }
+.law-pin::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--white); opacity: 0; }
+.law-pin b { position: absolute; left: 50%; bottom: calc(100% + 0.85rem); translate: -50%; padding: 0.35rem 0.85rem; background: var(--white); color: var(--ink); border-radius: 0.5rem; font-size: 1.0625rem; font-weight: 680; white-space: nowrap; box-shadow: 0 0.4rem 1.2rem rgb(5 10 40 / 0.35); }
+.law-pin b::after { content: ''; position: absolute; left: 50%; top: 100%; translate: -50%; border: 0.4rem solid transparent; border-top-color: var(--white); }
+.law-panel { min-height: 38rem; }
+.law-summary { font-size: clamp(1.25rem, 1.75vw, 1.5rem); font-weight: 560; line-height: 1.35; letter-spacing: -0.012em; text-wrap: pretty; animation: rise 0.6s var(--out) backwards; }
+.law-panel dl { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+.law-panel dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.15rem 1.25rem; padding: 0.85rem 1rem 0.95rem 1.25rem; background: var(--mist); border-radius: var(--r); animation: rise 0.6s var(--out) calc(var(--i) * 80ms + 0.15s) backwards; }
+.law-panel dt { font-size: 1.125rem; font-weight: 680; line-height: 1.25; }
+.law-panel dd { color: var(--soft); line-height: 1.35; }
+.status { --back: #d8f3e0; --front: #0a5c31; background: var(--back); color: var(--front); }
+.status.partial { --back: #ffe9b8; --front: #6b4100; }
+.status.soft { --back: #dde1f0; --front: #39426b; }
+.status svg { flex: none; width: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.law-panel dd.status { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 0.45rem; max-width: 13.5rem; padding: 0.4rem 0.85rem 0.4rem 0.65rem; border-radius: 1.2rem; color: var(--front); font-size: 1rem; font-weight: 620; line-height: 1.2; }
+.key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.9375rem; }
+.key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key i { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; }
+.law-panel .small { margin-top: 1rem; color: var(--soft); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.agenda { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
-.agenda h3 { font-size: clamp(1.6rem, 2.4vw, 2.25rem); margin-bottom: 0.5rem; }
+.agenda { margin-top: clamp(3rem, 5vw, 4.5rem); padding: clamp(1.5rem, 4vw, 3.25rem); background: var(--mist); border-radius: calc(var(--r) * 1.75); }
+.agenda h3 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); margin-bottom: 0.5rem; }
 .agenda p { color: var(--soft); }
-.agenda ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 2rem; margin-top: 2rem; }
-.agenda li { line-height: 1.4; color: var(--soft); }
-.agenda strong { display: block; color: var(--ink); }
+.agenda ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+.agenda li { padding: 1.15rem 1.15rem 1.25rem; background: var(--white); border-radius: var(--r); line-height: 1.35; color: var(--soft); }
+.agenda li svg { display: block; width: 2.1rem; margin-bottom: 0.7rem; fill: none; stroke: #d5142a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.agenda strong { display: block; margin-bottom: 0.1rem; color: var(--ink); font-size: 1.125rem; }
+
+.waiting .law-globe { opacity: 0; }
+.seen .law-globe { animation: globe-in 1.2s var(--out) backwards; }
+.seen .law-pin { animation: pin-in 0.55s var(--out) 1.25s backwards; }
+.seen .law-pin::before { animation: ring 1.3s ease-out 1.7s 2; }
+@keyframes globe-in { from { opacity: 0; scale: 0.7; } }
+@keyframes pin-in { from { opacity: 0; scale: 0; } }
+@keyframes ring { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 4.5; } }
 
 /* Campaigns: a crowd in front of a turning globe, and the placards to pick from */
 .march { position: relative; overflow: hidden; background: linear-gradient(var(--mist), #fafbff 38%, #dfe8ff); padding-bottom: calc(var(--curve) * 0.5 + 3rem); }
@@ -525,7 +546,7 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
   .reach-stage { right: auto; left: 50%; top: 46%; width: max(112%, 36rem); translate: -51.7% -48%; mask-image: none; }
   .card-side { position: static; }
   .join:not(.is-done) .card-side { display: none; }
-  .split-head, .charter-grid, .law-panel, .ind-grid, .join-grid, .road-grid { grid-template-columns: minmax(0, 1fr); }
+  .split-head, .charter-grid, .law-grid, .ind-grid, .join-grid, .road-grid { grid-template-columns: minmax(0, 1fr); }
   .sheet { position: relative; top: auto; width: min(100%, 34rem); margin-inline: auto; }
   .charter-more { display: flex; margin: 1.25rem auto 0; }
   .protections:not(.all) li:nth-child(n + 10):not(.charter-note) { display: none; }
@@ -538,10 +559,11 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
   .scene { top: auto; bottom: calc(var(--curve) + 2.5rem); translate: none; inset-inline: var(--gap); }
   .scene h2 { max-width: 12ch; }
   .scene p { font-size: 1.1875rem; margin-top: 0.9rem; max-width: 40ch; }
-  .agenda ul { grid-template-columns: 1fr 1fr; }
+  .agenda ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .law-panel { min-height: 0; }
-  .law-summary { max-width: 44ch; }
-  .consult { grid-template-columns: 1fr; padding: 1.25rem; gap: 0.6rem; }
+  .law-globe { width: min(78vw, 24rem); margin-inline: auto; }
+  .consult { grid-template-columns: auto 1fr; gap: 1rem 1.25rem; padding: 1.1rem; font-size: 1.125rem; }
+  .consult .btn { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
@@ -571,7 +593,17 @@ h1 { font-size: clamp(2.75rem, 5.1vw, 4.9rem); line-height: 0.98; letter-spacing
   .dialog-side { padding: 1rem 1.25rem 1.25rem; }
   .dialog-close { position: absolute; top: 0.75rem; right: 1.25rem; }
   .join form > .btn, .thanks-actions .btn { width: 100%; }
-  .law-panel dl > div { grid-template-columns: 1fr; }
+  .law-panel dl > div { grid-template-columns: minmax(0, 1fr); padding: 0.9rem 1rem 1rem; }
+  .law-panel dd.status { grid-area: auto; justify-self: start; max-width: none; margin-top: 0.5rem; }
+  .places button { padding-inline: 1rem; font-size: 1.0625rem; }
+  .agenda { margin-inline: calc(var(--gap) * -0.4); padding: 1.5rem 1rem 1rem; }
+  .agenda ul { gap: 0.6rem; }
+  .agenda li { padding: 1rem 0.8rem; overflow-wrap: break-word; }
+  .agenda strong { font-size: 1.0625rem; letter-spacing: -0.015em; }
+}
+
+@media (max-width: 345px) {
+  .agenda ul { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

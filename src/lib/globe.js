@@ -31,3 +31,17 @@ export function drawLand(g, project, size, R) {
     g.fill()
   }
 }
+
+// Lines between places around the world, lifted off the surface. Decoration, not real links.
+export const LINKS = [
+  [[16, 80], [51, 0]], [[16, 80], [36, 139]], [[16, 80], [-26, 28]], [[51, 0], [40, -74]], [[-26, 28], [-23, -46]],
+  [[36, 139], [-34, 151]], [[40, -74], [-23, -46]], [[51, 0], [30, 31]], [[30, 31], [1, 104]], [[37, -122], [36, 139]],
+].map((ends) => {
+  const [a, b] = ends.map(toVec)
+  const w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2])
+  return Array.from({ length: 41 }, (_, i) => {
+    const t = i / 40
+    const lift = 1 + Math.sin(t * Math.PI) * 0.13
+    return a.map((v, k) => ((v * Math.sin((1 - t) * w) + b[k] * Math.sin(t * w)) / Math.sin(w)) * lift)
+  })
+})

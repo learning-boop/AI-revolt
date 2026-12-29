@@ -66,6 +66,7 @@ export const CONSULTATION = {
 export const JURISDICTIONS = [
   {
     name: 'India',
+    at: [22, 79],
     summary: 'AI guidelines plus general laws that reach AI. The government is now asking whether an AI-specific law is needed.',
     rows: [
       ['Digital Personal Data Protection Act, 2023', 'Personal data, consent and privacy', 'Law, phased in', 'partial'],
@@ -78,6 +79,7 @@ export const JURISDICTIONS = [
   },
   {
     name: 'European Union',
+    at: [50, 10],
     summary: 'One comprehensive, risk-based law. The higher the risk to people, the stricter the duties.',
     rows: [
       ['Unacceptable risk', 'Certain AI practices are banned', 'Applies now'],
@@ -89,6 +91,7 @@ export const JURISDICTIONS = [
   },
   {
     name: 'United States',
+    at: [39, -98],
     summary: 'No single comprehensive AI statute. Rules come from federal policy, existing laws, agencies and individual states.',
     rows: [
       ['Consumer protection', 'Deceptive AI practices', 'Existing federal law'],
@@ -98,6 +101,7 @@ export const JURISDICTIONS = [
   },
   {
     name: 'China',
+    at: [35, 104],
     summary: 'Separate rules for separate technologies, backed by national data laws.',
     rows: [
       ['Generative AI measures', 'Public generative AI services', 'In force'],
