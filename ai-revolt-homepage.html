@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="AI REVOLT is a global humanity movement for human-centred artificial intelligence, responsible laws and accountable AI governance." />
+  <title>AI REVOLT — Humanity First</title>
+  <style>
+    :root{
+      --bg:#090d18;--panel:#101827;--panel2:#121e30;--ink:#f5f7fb;--muted:#aab5c7;
+      --line:rgba(255,255,255,.11);--cyan:#54e3dc;--blue:#6c8cff;--orange:#ff9b62;
+      --max:1160px;--radius:22px
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(9,13,24,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em;font-size:1.1rem}
+    .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07101a;font-weight:1000;font-size:1.1rem}
+    .brand small{display:block;font-size:.58rem;letter-spacing:.18em;color:var(--muted);font-weight:700;margin-top:-4px}
+    .nav-links{display:flex;align-items:center;gap:25px;color:#c4cede;font-size:.88rem}
+    .nav-links a:hover{color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.9rem;transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--cyan);color:#06131b;box-shadow:0 8px 28px rgba(84,227,220,.16)}
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .btn-ghost{border-color:rgba(255,255,255,.22);color:var(--ink);background:rgba(255,255,255,.035)}
+    .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+    .menu{display:none;background:none;color:white;border:0;font-size:1.5rem}
+    .hero{position:relative;overflow:hidden;padding:105px 0 88px}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;right:-170px;top:-180px;background:radial-gradient(circle,rgba(71,135,255,.24),transparent 67%);pointer-events:none}
+    .hero:after{content:"";position:absolute;width:480px;height:480px;left:-260px;bottom:-300px;background:radial-gradient(circle,rgba(84,227,220,.16),transparent 70%);pointer-events:none}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:58px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.75rem;letter-spacing:.19em;text-transform:uppercase;font-weight:900}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(3.1rem,7vw,6.4rem);line-height:.98;letter-spacing:-.065em;margin:22px 0 25px;font-weight:950}
+    h1 span{display:block;color:var(--cyan)}
+    .hero-copy{max-width:610px;color:#c0cada;font-size:1.12rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:31px}
+    .micro{font-size:.78rem;color:#8794a9;margin-top:25px}
+    .visual{min-height:440px;position:relative;display:grid;place-items:center}
+    .orb{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#b6fff4 0,#55d8d5 8%,#2a5b83 30%,#16253f 56%,#0a1120 72%);box-shadow:0 0 90px rgba(74,175,222,.2),inset -30px -35px 65px rgba(0,0,0,.5);border:1px solid rgba(151,255,247,.35)}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(84,227,220,.55);border-radius:50%;inset:-28px;transform:rotate(-24deg) scaleY(.38)}
+    .orb:after{inset:-60px;transform:rotate(48deg) scaleY(.28);border-color:rgba(108,140,255,.55)}
+    .orb-core{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+    .orb-core strong{font-size:2.2rem;letter-spacing:.12em;text-shadow:0 2px 20px #06101d}
+    .orb-core small{display:block;font-size:.67rem;letter-spacing:.25em;color:#d2fffb;font-weight:800}
+    .float-card{position:absolute;background:rgba(15,26,43,.88);border:1px solid var(--line);backdrop-filter:blur(14px);padding:13px 16px;border-radius:14px;box-shadow:0 14px 35px rgba(0,0,0,.25);font-size:.8rem;color:#dbe5f3}
+    .float-card b{display:block;color:var(--cyan);font-size:.7rem;letter-spacing:.12em;margin-bottom:2px}
+    .fc1{top:28px;right:-8px}.fc2{bottom:44px;left:-20px}.fc3{bottom:3px;right:20px}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c1321}
+    .ticker-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:19px 0;color:#b4c0d1;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+    .ticker span{color:var(--cyan);margin-right:7px}
+    section{padding:94px 0}
+    .section-head{max-width:720px;margin-bottom:42px}
+    .kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:900}
+    h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.08;margin:13px 0 15px}
+    .section-head p,.muted{color:var(--muted)}
+    .manifesto{background:linear-gradient(120deg,#101c2c,#0d1422);border-block:1px solid var(--line)}
+    .manifesto-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+    .quote{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2;letter-spacing:-.04em;font-weight:850}
+    .quote em{font-style:normal;color:var(--cyan)}
+    .manifesto-note{color:#b8c4d5;font-size:1.02rem}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,rgba(22,34,54,.9),rgba(13,21,35,.92));border:1px solid var(--line);border-radius:var(--radius);padding:25px;transition:.25s}
+    .card:hover{transform:translateY(-4px);border-color:rgba(84,227,220,.45)}
+    .card-icon{width:44px;height:44px;border-radius:14px;background:rgba(84,227,220,.1);color:var(--cyan);display:grid;place-items:center;font-size:1.25rem;margin-bottom:21px}
+    .card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.91rem}
+    .rights{background:#0c1321}
+    .rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+    .right-list{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .right-item{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;color:#d5deeb;font-size:.88rem;background:rgba(255,255,255,.025)}
+    .check{color:var(--cyan);font-weight:900}
+    .law-panel{border:1px solid rgba(108,140,255,.28);border-radius:var(--radius);padding:26px;background:linear-gradient(145deg,rgba(48,65,112,.22),rgba(16,24,39,.7))}
+    .law-panel h3{margin:0 0 10px}.law-panel p{color:var(--muted);font-size:.9rem}
+    .law-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .tag{font-size:.75rem;border:1px solid rgba(108,140,255,.35);border-radius:99px;padding:7px 10px;color:#d6ddff;background:rgba(108,140,255,.08)}
+    .campaign-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .campaign{min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+    .campaign .number{font-size:.72rem;color:var(--cyan);letter-spacing:.16em;font-weight:900}
+    .campaign h3{font-size:1.45rem;line-height:1.15;margin:18px 0 8px;letter-spacing:-.03em}
+    .campaign p{font-size:.88rem;color:var(--muted);margin:0}
+    .join{padding:84px 0;background:linear-gradient(115deg,#12303a,#18264a 65%,#251c3b);border-block:1px solid rgba(255,255,255,.12)}
+    .join-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+    .join h2{max-width:660px;margin-bottom:10px}.join p{color:#c6d2e1;margin:0}
+    .join-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .steps{display:grid;gap:13px}
+    .step{display:flex;gap:16px;padding:17px;border-bottom:1px solid var(--line)}
+    .step-no{color:var(--cyan);font-weight:900;font-size:.8rem;letter-spacing:.12em}
+    .step h3{margin:0 0 3px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.87rem}
+    .disclaimer{font-size:.78rem;color:#8592a6;border-left:2px solid var(--blue);padding-left:13px;margin-top:25px}
+    footer{padding:55px 0 25px;background:#070a12}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:35px;border-bottom:1px solid var(--line)}
+    .footer-brand{max-width:370px}.footer-brand p{color:var(--muted);font-size:.88rem}
+    .footer-links{display:flex;gap:55px;flex-wrap:wrap}.footer-links div{display:grid;gap:9px;align-content:start}
+    .footer-links b{font-size:.78rem;color:#e9eff8;margin-bottom:5px}.footer-links a{font-size:.82rem;color:#98a5b8}.footer-links a:hover{color:var(--cyan)}
+    .copyright{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:20px;color:#778398;font-size:.75rem}
+    .mobile-cta{display:none}
+    @media(max-width:900px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:22px;background:#0b1220;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.menu{display:block}.nav-join{display:none}.hero-grid{grid-template-columns:1fr;gap:25px}.visual{min-height:360px}.orb{width:290px}.fc1{right:5%}.fc2{left:4%}.manifesto-grid,.rights-grid,.about-grid{grid-template-columns:1fr}.pillars{grid-template-columns:repeat(2,1fr)}.join-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:600px){.wrap{width:min(100% - 32px,var(--max))}.hero{padding:75px 0 60px}h1{font-size:3.35rem}.hero-copy{font-size:1rem}.visual{min-height:310px}.orb{width:245px}.float-card{font-size:.68rem;padding:10px 12px}.fc1{top:5px}.fc2{bottom:25px}.fc3{bottom:-5px;right:4%}section{padding:70px 0}.pillars,.campaign-grid,.right-list{grid-template-columns:1fr}.card{padding:21px}.ticker-inner{justify-content:center;text-align:center}.footer-links{gap:30px}.mobile-cta{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:30}.mobile-cta a{width:100%;box-shadow:0 10px 35px rgba(0,0,0,.4)}footer{padding-bottom:90px}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="AI REVOLT home"><span class="mark">A</span><span>AI REVOLT<small>HUMANITY FIRST</small></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#movement">Our Movement</a><a href="#rights">Humanity Charter</a><a href="#campaigns">Campaigns</a><a href="#action">Take Action</a><a href="#about">About</a>
+      </nav>
+      <a class="btn btn-primary nav-join" href="#action">Join the Movement <span>↗</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A global humanity movement</div>
+          <h1>AI must serve <span>humanity.</span></h1>
+          <p class="hero-copy">Artificial intelligence is transforming our world. We believe that progress must protect human dignity, rights, opportunity and freedom. We are building a global movement to help shape an AI future that works for everyone.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#action">Stand with Humanity <span>↗</span></a>
+            <a class="btn btn-ghost" href="#movement">Discover the Movement</a>
+          </div>
+          <p class="micro">Humanity First. Not against AI. For responsible AI.</p>
+        </div>
+        <div class="visual" aria-label="Abstract digital sphere representing human-centred AI">
+          <div class="orb"><div class="orb-core"><div><strong>AI</strong><small>FOR HUMANITY</small></div></div></div>
+          <div class="float-card fc1"><b>OUR PRINCIPLE</b>Human dignity comes first.</div>
+          <div class="float-card fc2"><b>OUR PURPOSE</b>Shape a responsible AI future.</div>
+          <div class="float-card fc3"><b>OUR APPROACH</b>Educate · Advocate · Protect</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="wrap ticker-inner">
+      <div><span>✦</span> Human rights</div><div><span>✦</span> Responsible innovation</div><div><span>✦</span> Accountable governance</div><div><span>✦</span> Shared future</div>
+    </div></div>
+
+    <section class="manifesto">
+      <div class="wrap manifesto-grid">
+        <div><div class="kicker">The AI REVOLT belief</div><h2>Progress should never come at the cost of humanity.</h2></div>
+        <div><div class="quote">“We are not against AI. <em>We stand for humanity.</em>”</div><p class="manifesto-note">We welcome the possibilities of artificial intelligence while calling for safeguards, meaningful human oversight, fairness, transparency and accountability. This is a peaceful civic movement for a future where technology empowers people—not the other way around.</p></div>
+      </div>
+    </section>
+
+    <section id="movement">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">What we stand for</div><h2>Building a human-centred AI future.</h2><p>AI REVOLT brings citizens, young people, researchers, professionals, civil society and institutions together around seven connected priorities.</p></div>
+        <div class="pillars">
+          <article class="card"><div class="card-icon">⚖</div><h3>Human Rights & AI</h3><p>Protect dignity, privacy, equality, freedom and access to remedies in an AI-powered world.</p></article>
+          <article class="card"><div class="card-icon">◎</div><h3>Future of Work</h3><p>Promote fair transitions, worker protection, new skills and opportunity in changing workplaces.</p></article>
+          <article class="card"><div class="card-icon">✳</div><h3>Children & Future Generations</h3><p>Champion age-appropriate safeguards, digital wellbeing and a safer future for every child.</p></article>
+          <article class="card"><div class="card-icon">＋</div><h3>AI for Human Welfare</h3><p>Encourage responsible AI that advances healthcare, education, accessibility and public good.</p></article>
+          <article class="card"><div class="card-icon">◇</div><h3>Ethics & Accountability</h3><p>Call for explainable systems, risk assessment, independent scrutiny and clear responsibility.</p></article>
+          <article class="card"><div class="card-icon">◉</div><h3>Digital Democracy & Society</h3><p>Defend trustworthy information, civic participation and democratic institutions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rights" id="rights">
+      <div class="wrap rights-grid">
+        <div>
+          <div class="kicker">A shared standard</div><h2>The Global Humanity Protection Charter.</h2>
+          <p class="muted">We propose a common set of protections to guide governments, institutions and AI developers. These are advocacy principles—not a claim that every item is already a standalone legal right in every country.</p>
+          <a class="btn btn-ghost" href="#action">Support the Charter <span>↗</span></a>
+        </div>
+        <div class="right-list">
+          <div class="right-item"><span class="check">✓</span> Human dignity and autonomy</div><div class="right-item"><span class="check">✓</span> Privacy and data protection</div>
+          <div class="right-item"><span class="check">✓</span> Human review of consequential decisions</div><div class="right-item"><span class="check">✓</span> Transparency and explanations</div>
+          <div class="right-item"><span class="check">✓</span> Equality and non-discrimination</div><div class="right-item"><span class="check">✓</span> Protection from deepfake abuse</div>
+          <div class="right-item"><span class="check">✓</span> Child safety and wellbeing</div><div class="right-item"><span class="check">✓</span> Fairness in employment</div>
+          <div class="right-item"><span class="check">✓</span> AI safety and accountability</div><div class="right-item"><span class="check">✓</span> Access to complaints and remedies</div>
+          <div class="right-item"><span class="check">✓</span> Digital and AI literacy</div><div class="right-item"><span class="check">✓</span> Democratic participation</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="laws">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Policy for people</div><h2>Advocating laws that keep pace with AI.</h2><p>We work toward practical, proportionate and enforceable protections—while supporting innovation that benefits society.</p></div>
+        <div class="law-panel">
+          <h3>Our proposed legislative priorities</h3>
+          <p>AI accountability · transparency and disclosure · child protection · deepfake and identity protection · privacy · employment fairness · discrimination prevention · safety standards · healthcare safeguards · election integrity · consumer protection · intellectual property.</p>
+          <div class="law-tags"><span class="tag">Risk-based regulation</span><span class="tag">Human oversight</span><span class="tag">Independent assessment</span><span class="tag">Clear remedies</span><span class="tag">Responsible innovation</span></div>
+          <p class="disclaimer">AI REVOLT is an independent civic movement. It is not a statutory regulator, court or law-enforcement body. Our policy proposals are advocacy recommendations and do not replace legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="campaigns" class="rights">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">From principles to action</div><h2>Campaigns that put people first.</h2><p>Turn shared concerns into public awareness, constructive dialogue and meaningful change.</p></div>
+        <div class="campaign-grid">
+          <article class="card campaign"><div><div class="number">CAMPAIGN 01</div><h3>HUMANITY FIRST</h3><p>AI for humans, not humans for AI.</p></div></article>
+          <article class="card campaign"><div><div class="number">CAMPAIGN 02</div><h3>MY CHILD IS NOT AN ALGORITHM</h3><p>Demand safer digital experiences for children.</p></div></article>
+          <article class="card campaign"><div><div class="number">CAMPAIGN 03</div><h3>STOP AI DEEPFAKE ABUSE</h3><p>Protect identity, consent and personal dignity.</p></div></article>
+          <article class="card campaign"><div><div class="number">CAMPAIGN 04</div><h3>KNOW WHEN AI DECIDES</h3><p>Promote transparency in consequential AI use.</p></div></article>
+          <article class="card campaign"><div><div class="number">CAMPAIGN 05</div><h3>MY JOB. MY FUTURE.</h3><p>Make the AI transition fair for workers.</p></div></article>
+          <article class="card campaign"><div><div class="number">CAMPAIGN 06</div><h3>THE HUMANITY PACT</h3><p>Invite people and institutions to support shared principles.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div><div class="kicker">A movement powered by people</div><h2>Independent in purpose. Global in outlook.</h2><p class="muted">AI REVOLT is a global humanity movement powered by CHANGE NGO. We aim to connect citizens and institutions across countries to educate, research, advocate and advance human-centred AI governance.</p><p class="muted">Our work is grounded in evidence, openness, inclusion and peaceful civic participation. We seek dialogue with governments, universities, civil society and responsible technology organisations.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-no">01</div><div><h3>Educate</h3><p>Build public understanding of AI, its opportunities, risks and impact on rights.</p></div></div>
+          <div class="step"><div class="step-no">02</div><div><h3>Research</h3><p>Monitor policy, study social impacts and publish accessible evidence.</p></div></div>
+          <div class="step"><div class="step-no">03</div><div><h3>Advocate</h3><p>Bring citizen voices and practical recommendations into policy discussions.</p></div></div>
+          <div class="step"><div class="step-no">04</div><div><h3>Protect</h3><p>Promote human rights, accountability and pathways to seek help and redress.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="action">
+      <div class="wrap join-inner">
+        <div><div class="kicker">The future is a shared responsibility</div><h2>Be part of the movement for humanity.</h2><p>Join citizens, students, experts and organisations shaping a responsible AI future.</p></div>
+        <div class="join-actions"><a class="btn btn-primary" href="mailto:hello@airevolt.org?subject=Join%20AI%20REVOLT">Join the Movement ↗</a><a class="btn btn-ghost" href="mailto:hello@airevolt.org?subject=Partner%20with%20AI%20REVOLT">Become a Partner</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="mark">A</span><span>AI REVOLT<small>HUMANITY FIRST</small></span></a><p>A global movement for human-centred artificial intelligence, responsible laws and accountable governance.</p></div>
+        <div class="footer-links">
+          <div><b>Explore</b><a href="#movement">Our Movement</a><a href="#rights">Humanity Charter</a><a href="#laws">AI Law & Policy</a></div>
+          <div><b>Get involved</b><a href="#campaigns">Campaigns</a><a href="#action">Join</a><a href="mailto:hello@airevolt.org">Contact</a></div>
+          <div><b>Our principle</b><a href="#home">Humanity First</a><a href="#about">About AI REVOLT</a></div>
+        </div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> AI REVOLT. A movement powered by CHANGE NGO.</span><span>AI must serve humanity. Humanity must shape AI.</span></div>
+    </div>
+  </footer>
+  <div class="mobile-cta"><a class="btn btn-primary" href="#action">Join the Movement ↗</a></div>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
