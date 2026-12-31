@@ -76,7 +76,6 @@ export function paintPlacard(canvas, [id, slogan, text, tone, end], name = '') {
   g.translate(116, 32)
   g.scale(0.4, 0.4)
   g.fill(new Path2D(LETTERS), 'evenodd')
-  g.fillStyle = t.accent
   g.fill(new Path2D(POWER))
   g.restore()
 

@@ -9,7 +9,7 @@ export default function Logo() {
       </g>
       <g transform="translate(222 50)">
         <path d={LETTERS} fill="currentColor" fillRule="evenodd" />
-        <path d={POWER} fill="var(--mark)" />
+        <path d={POWER} fill="currentColor" />
       </g>
     </svg>
   )
